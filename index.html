@@ -27,6 +27,12 @@
     padding: 17px 20px; border-radius: 14px; margin-bottom: 10px;
   }
   .btn:active { background: #d91f45; }
+  .warn {
+    display: none; background: #4a3600; border: 2px solid #ffb300; color: #ffe9b0;
+    border-radius: 12px; padding: 14px 15px; font-size: 15px; line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .warn b { color: #fff; }
   .ver { text-align: center; color: #8a8f98; font-size: 13px; margin-bottom: 28px; }
   h2 { font-size: 18px; margin-bottom: 12px; }
   .step {
@@ -52,6 +58,11 @@
   <div class="logo">⬇</div>
   <h1>Tải Video</h1>
   <p class="sub">Tải video &amp; ảnh <b>không logo</b> từ TikTok, Douyin,<br>YouTube, Facebook, Instagram…</p>
+
+  <div class="warn" id="inapp-warn">
+    ⚠️ <b>Bạn đang mở trang này bên trong Zalo / Facebook</b> nên máy không cho tải file cài (báo “định dạng tập tin không hỗ trợ”).<br>
+    Hãy bấm dấu <b>⋮</b> ở góc trên bên phải → chọn <b>“Mở bằng trình duyệt”</b> (Chrome) → trang mở ra ở Chrome thì bấm nút tải bên dưới.
+  </div>
 
   <a class="btn" href="TaiVideo.apk" download>⬇ Bấm vào đây để tải &amp; cài</a>
   <p class="ver">Phiên bản 1.9.2 • Miễn phí • Không quảng cáo • Cho điện thoại Android</p>
@@ -80,5 +91,16 @@
 
   <p class="note">App chỉ dùng được trên điện thoại Android.<br>Link này luôn là bản mới nhất — khi có bản mới, bấm lại link này để cập nhật.</p>
 </div>
+<script>
+  // In-app browsers (Zalo, Facebook, Messenger, TikTok...) refuse to
+  // download .apk files and report "unsupported format" — detect them
+  // and tell the visitor to reopen this page in a real browser.
+  (function () {
+    var ua = navigator.userAgent || "";
+    if (/Zalo|FBAN|FBAV|FB_IAB|Messenger|MicroMessenger|Instagram|TikTok|musical_ly/i.test(ua)) {
+      document.getElementById("inapp-warn").style.display = "block";
+    }
+  })();
+</script>
 </body>
 </html>
